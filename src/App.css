@@ -40,3 +40,22 @@
 .read-the-docs {
   color: #888;
 }
+
+@keyframes border-glow {
+  0% {
+    box-shadow: 0 0 0 0 #ffe066, 0 0 40px 12px #ffe066cc, 0 0 0 2px #ffe066;
+  }
+  50% {
+    box-shadow: 0 0 0 16px #ffe06699, 0 0 80px 32px #ffe066cc, 0 0 0 4px #ffe066;
+  }
+  100% {
+    box-shadow: 0 0 0 0 #ffe066, 0 0 40px 12px #ffe066cc, 0 0 0 2px #ffe066;
+  }
+}
+
+.card-glow-animated {
+  animation: border-glow 2.5s infinite cubic-bezier(0.4,0,0.2,1);
+  border-radius: 1rem;
+  box-shadow: 0 0 0 0 #ffe066, 0 0 40px 12px #ffe066cc, 0 0 0 2px #ffe066;
+  border: 2px solid #ffe066;
+}

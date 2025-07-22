@@ -1,12 +1,13 @@
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Hero3D } from "@/components/Hero3D";
 import { MissionSection } from "@/components/MissionSection";
-import { AziendeSection } from "@/components/AziendeSection";
-import { ScuoleSection } from "@/components/ScuoleSection";
-import { PubblicaAmministrazioneSection } from "@/components/PubblicaAmministrazioneSection";
-import { CommunitySection } from "@/components/CommunitySection";
+// import { AziendeSection } from "@/components/AziendeSection";
+// import { ScuoleSection } from "@/components/ScuoleSection";
+// import { PubblicaAmministrazioneSection } from "@/components/PubblicaAmministrazioneSection";
+// import { CommunitySection } from "@/components/CommunitySection";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { ExpandingSections } from "@/components/ExpandingSections";
 
 const Index = () => {
   const scrollToContact = () => {
@@ -37,13 +38,9 @@ const Index = () => {
       </div>
       
       {/* Mission Section */}
-      <MissionSection />
       
       {/* Mini Sections */}
-      <AziendeSection />
-      <ScuoleSection />
-      <PubblicaAmministrazioneSection />
-      <CommunitySection />
+      <ExpandingSections />
       
       {/* Footer */}
       <Footer />
