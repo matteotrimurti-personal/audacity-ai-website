@@ -8,7 +8,7 @@ interface CounterAnimationProps {
 }
 
 export function CounterAnimation({ end, duration = 1500, suffix = '', className = '' }: CounterAnimationProps) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState<string>("0");
   const [isVisible, setIsVisible] = useState(false);
   const counterRef = useRef<HTMLSpanElement>(null);
 
@@ -41,20 +41,22 @@ export function CounterAnimation({ end, duration = 1500, suffix = '', className 
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
-      
       // Easing out function
       const easeOut = 1 - Math.pow(1 - progress, 3);
-      const currentCount = Math.floor(end * easeOut);
-      
+      // Se end è decimale, mostro un decimale, altrimenti intero
+      let currentCount: number | string;
+      if (Number.isInteger(end)) {
+        currentCount = Math.floor(end * easeOut).toString();
+      } else {
+        currentCount = (end * easeOut).toFixed(1);
+      }
       setCount(currentCount);
-      
       if (progress < 1) {
         requestAnimationFrame(animate);
       } else {
         console.log('CounterAnimation: Animation completed for', end);
       }
     };
-    
     requestAnimationFrame(animate);
   }, [isVisible, end, duration]);
 

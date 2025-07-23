@@ -2,12 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Yellow Tech Design System - Dark Mode First
-All colors MUST be HSL.
-*/
+/* ——— utilities extra ——— */
+@layer utilities {
+  .border-border {
+    border-color: hsl(var(--border, #ccc));
+  }
+}
 
+/* *** da qui parte tutto il tuo @layer base con le variabili *** */
 @layer base {
   :root {
+    /* Yellow Tech Brand Colors */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    /* …ecc… */
+  }
+}
     /* Yellow Tech Brand Colors */
     --background: 0 0% 0%;  /* #000000 */
     --foreground: 0 0% 100%;  /* #FFFFFF */
